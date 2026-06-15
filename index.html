@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Finance Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-left">
+        <div class="stars">★ ★ ★</div>
+        <h1>Personal Finance Dashboard</h1>
+        <div class="stars">★ ★ ★</div>
+      </div>
+      <div id="upload-area">
+        <input type="file" id="csv-input" accept=".csv" hidden>
+        <button id="upload-btn">Upload Rocket Money CSV</button>
+        <span id="file-name">No file loaded</span>
+      </div>
+    </header>
+
+    <div id="dashboard" class="hidden">
+      <div id="tab-bar">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="savings">Savings Opportunities</button>
+        <button class="tab" data-tab="transactions">Transactions</button>
+      </div>
+
+      <!-- OVERVIEW TAB -->
+      <div id="tab-overview" class="tab-content">
+        <div id="filters">
+          <select id="year-filter">
+            <option value="all">All Years</option>
+          </select>
+          <select id="month-filter">
+            <option value="all">All Months</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </div>
+
+        <div id="summary-cards">
+          <div class="card income">
+            <div class="card-label">Total Income</div>
+            <div class="card-value" id="total-income">$0</div>
+          </div>
+          <div class="card expenses">
+            <div class="card-label">Total Expenses</div>
+            <div class="card-value" id="total-expenses">$0</div>
+          </div>
+          <div class="card net">
+            <div class="card-label">Net</div>
+            <div class="card-value" id="net">$0</div>
+          </div>
+          <div class="card transactions">
+            <div class="card-label">Transactions</div>
+            <div class="card-value" id="transaction-count">0</div>
+          </div>
+        </div>
+
+        <div id="charts">
+          <div class="chart-box">
+            <h2>Spending by Category</h2>
+            <canvas id="category-chart"></canvas>
+          </div>
+          <div class="chart-box">
+            <h2>Monthly Spending</h2>
+            <canvas id="monthly-chart"></canvas>
+          </div>
+        </div>
+
+        <div id="top-spending">
+          <h2>Top Spending Categories</h2>
+          <div id="category-list"></div>
+        </div>
+      </div>
+
+      <!-- SAVINGS TAB -->
+      <div id="tab-savings" class="tab-content hidden">
+        <div id="savings-summary-cards">
+          <div class="card savings-potential">
+            <div class="card-label">Potential Monthly Savings</div>
+            <div class="card-value" id="potential-savings">$0</div>
+          </div>
+          <div class="card savings-flags">
+            <div class="card-label">Issues Found</div>
+            <div class="card-value" id="issues-count">0</div>
+          </div>
+        </div>
+        <div id="savings-list"></div>
+      </div>
+
+      <!-- TRANSACTIONS TAB -->
+      <div id="tab-transactions" class="tab-content hidden">
+        <input type="text" id="search" placeholder="Search transactions...">
+        <table id="transaction-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Account</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody id="transaction-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="empty-state">
+      <div class="empty-icon">🇺🇸</div>
+      <p>Upload your Rocket Money CSV to get started</p>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
